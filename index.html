@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoxMentor - AI-Powered Voice & Learning Assistant</title>
+    <meta name="description" content="VoxMentor is a voice + text AI mentoring assistant. Speak or type your questions and get instant, contextual explanations — designed and built by Muddam Kavya Sree.">
+    <meta name="author" content="Muddam Kavya Sree">
+    <link rel="shortcut icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎙️</text></svg>">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <header class="navbar-header">
+        <div class="nav-container">
+            <a href="#" class="nav-logo" id="nav-logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="3" y="10" width="3" height="4" rx="1.5" fill="currentColor"/>
+                    <rect x="8" y="7" width="3" height="10" rx="1.5" fill="currentColor"/>
+                    <rect x="13" y="4" width="3" height="16" rx="1.5" fill="currentColor"/>
+                    <rect x="18" y="9" width="3" height="6" rx="1.5" fill="currentColor"/>
+                </svg>
+                <span class="logo-text">Vox<span class="logo-accent">Mentor</span></span>
+            </a>
+            
+            <nav class="nav-menu" id="nav-menu" aria-label="Main Navigation">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#features" class="nav-link">Why VoxMentor?</a>
+                <a href="#about" class="nav-link">About Developer</a>
+                <a href="https://github.com/muddamkavyasreetpt-gif" target="_blank" rel="noopener noreferrer" class="nav-link github-link">
+                    <span>GitHub</span>
+                    <svg class="external-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+            </nav>
+            
+            <div class="nav-actions">
+                <!-- Theme Toggle Button -->
+                <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle Light/Dark Theme">
+                    <!-- Moon Icon (Dark Mode Active state, click to toggle to light) -->
+                    <svg class="theme-icon moon-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <!-- Sun Icon (Light Mode Active state, click to toggle to dark) -->
+                    <svg class="theme-icon sun-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2"/>
+                        <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 18.36l1.42-1.42M18.36 4.22l1.42-1.42" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+                
+                <!-- Mobile Menu Button -->
+                <button class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Open Menu">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content" id="home">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-bg-glow"></div>
+            <div class="container">
+                <div class="hero-grid">
+                    <!-- Left Side: Copy/Intro & Stats -->
+                    <div class="hero-info-panel">
+                        <div class="badge">Personal AI Mentoring App</div>
+                        <h1 class="hero-headline">Speak Your Question.<br><span class="gradient-text">Get Smart Answers.</span></h1>
+                        <p class="hero-subtitle">
+                            VoxMentor is an AI-powered study and productivity guide for anyone who wants clearer explanations and mentoring tips. Speak or type your questions and get instant, contextual guidance — designed and built by <strong>Muddam Kavya Sree</strong> using modern web technologies and voice API integration.
+                        </p>
+                        
+                        <!-- Mini Demo Suggestion Button -->
+                        <div class="quick-demo-wrapper">
+                            <span class="quick-demo-label">Try questioning VoxMentor:</span>
+                            <div class="quick-demo-buttons">
+                                <button class="demo-chip-btn" data-question="How does recursion work in Python?">Explain Recursion</button>
+                                <button class="demo-chip-btn" data-question="What is the Pomodoro technique?">Pomodoro Study</button>
+                                <button class="demo-chip-btn" data-question="How do I get an internship as a developer?">Internship Tips</button>
+                            </div>
+                        </div>
+
+                        <!-- Stats Grid -->
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <span class="stat-num" id="stat-questions">42</span>
+                                <span class="stat-label">Questions Answered</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-num" id="stat-accuracy">98%</span>
+                                <span class="stat-label">Voice Accuracy</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-num">0.1s</span>
+                                <span class="stat-label">Response Latency</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Side: Interaction Card -->
+                    <div class="hero-input-panel">
+                        <div class="input-card">
+                            <div class="input-card-header">
+                                <span class="input-card-title">Ask VoxMentor</span>
+                                <span class="backend-indicator" id="backend-status">
+                                    <span class="status-dot"></span>
+                                    <span class="status-text">Stand-alone Mode</span>
+                                </span>
+                            </div>
+                            
+                            <!-- Prompt Form -->
+                            <form id="ask-form" class="ask-form-layout">
+                                <!-- Top: Category Selection & Short Pills -->
+                                <div class="category-selection-wrapper">
+                                    <label for="category-select" class="field-label">Select Mentoring Category</label>
+                                    <div class="select-container">
+                                        <select id="category-select" name="category" required>
+                                            <option value="programming" selected>💻 Programming & Logic</option>
+                                            <option value="web_development">🌐 Web Development</option>
+                                            <option value="productivity">⚡ Productivity & Focus</option>
+                                            <option value="motivation">🔥 Inspiration & Motivation</option>
+                                            <option value="career">💼 Career Prep & DSA</option>
+                                            <option value="college">🎓 College Academics & GPA</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- Middle: Interactive Textarea + Floating Microphone Button -->
+                                <div class="prompt-textarea-wrapper">
+                                    <textarea 
+                                        id="question-input" 
+                                        placeholder="Type your question here, or click the mic to speak..." 
+                                        rows="4" 
+                                        required
+                                        aria-label="Question text"
+                                    ></textarea>
+                                    
+                                    <!-- Microphone Button -->
+                                    <button type="button" class="mic-button" id="mic-btn" aria-label="Start Voice Recording">
+                                        <span class="pulse-ring"></span>
+                                        <svg class="mic-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M12 1C11.2044 1 10.4413 1.31607 9.87868 1.87868C9.31607 2.44129 9 3.20435 9 4V12C9 12.7956 9.31607 13.5587 9.87868 14.1213C10.4413 14.6839 11.2044 15 12 15C12.7956 15 13.5587 14.6839 14.1213 14.1213C14.6839 13.5587 15 12.7956 15 12V4C15 3.20435 14.6839 2.44129 14.1213 1.87868C13.5587 1.31607 12.7956 1 12 1Z" fill="currentColor"/>
+                                            <path d="M19 10V12C19 15.86 15.86 19 12 19C8.14 19 5 15.86 5 12V10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                            <path d="M12 19V23M8 23H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                        </svg>
+                                    </button>
+                                </div>
+
+                                <!-- Fallback alert & Speech listening banner -->
+                                <div class="listening-banner" id="listening-indicator" style="display: none;">
+                                    <div class="voice-wave">
+                                        <span></span>
+                                        <span></span>
+                                        <span></span>
+                                        <span></span>
+                                        <span></span>
+                                    </div>
+                                    <span class="listening-text">Listening... Speak now</span>
+                                    <button type="button" class="cancel-speech-btn" id="cancel-speech" aria-label="Cancel Listening">Cancel</button>
+                                </div>
+                                <div class="speech-error-banner" id="speech-error-message" style="display: none;"></div>
+
+                                <!-- Action Buttons -->
+                                <div class="form-actions">
+                                    <button type="submit" class="submit-btn" id="ask-btn">
+                                        <span>Ask VoxMentor</span>
+                                        <svg class="submit-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Response Showcase Area -->
+        <section class="response-section" id="response-anchor">
+            <div class="container">
+                <div class="loading-state" id="loading-spinner" style="display: none;">
+                    <div class="spinner-ring">
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                    </div>
+                    <p class="loading-message">Consulting VoxMentor AI database...</p>
+                </div>
+                
+                <div class="response-card" id="response-container" style="display: none;">
+                    <div class="response-header">
+                        <div class="response-meta">
+                            <span class="category-badge" id="response-category">Programming</span>
+                            <span class="source-stamp" id="response-source">AI Live API</span>
+                        </div>
+                        <div class="response-actions">
+                            <button class="action-icon-btn" id="copy-btn" title="Copy Answer">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                                <span class="action-btn-text">Copy</span>
+                            </button>
+                            <button class="action-icon-btn" id="speak-btn" title="Read Answer Aloud">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="speaker-svg">
+                                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                                </svg>
+                                <span class="action-btn-text">Read Aloud</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="user-asked-display">
+                        <span class="asked-label">You Asked:</span>
+                        <p class="asked-text" id="response-query">How does recursion work?</p>
+                    </div>
+                    <div class="response-divider"></div>
+                    <div class="response-body">
+                        <div class="ai-avatar">
+                            🎙️
+                        </div>
+                        <div class="response-text-content" id="response-text">
+                            <!-- Populated dynamically with typing animation -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features (Why VoxMentor?) Section -->
+        <section class="features-section" id="features">
+            <div class="container">
+                <div class="section-title-wrapper">
+                    <h2 class="section-title">Why VoxMentor?</h2>
+                    <p class="section-subtitle">A modern toolkit for learners, self-starters, and professionals who want faster, clearer answers.</p>
+                </div>
+                
+                <div class="features-grid">
+                    <!-- Feature 1 -->
+                    <div class="feature-card">
+                        <div class="feature-icon-wrapper voice-accent">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                                <line x1="12" y1="19" x2="12" y2="23"></line>
+                                <line x1="8" y1="23" x2="16" y2="23"></line>
+                            </svg>
+                        </div>
+                        <h3 class="feature-title">Speech-to-Text Integration</h3>
+                        <p class="feature-desc">Speak naturally. VoxMentor converts your spoken questions into editable text using the browser's Web Speech API — offering a fully hands-free, accessible learning interface for everyone.</p>
+                    </div>
+                    
+                    <!-- Feature 2 -->
+                    <div class="feature-card">
+                        <div class="feature-icon-wrapper ai-accent">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                                <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                            </svg>
+                        </div>
+                        <h3 class="feature-title">Dual AI Resolution Engine</h3>
+                        <p class="feature-desc">Connects seamlessly to state-of-the-art LLMs (Gemini API / OpenAI) on the backend, or runs fully offline using a built-in intelligent response engine — always ready with an answer.</p>
+                    </div>
+                    
+                    <!-- Feature 3 -->
+                    <div class="feature-card">
+                        <div class="feature-icon-wrapper design-accent">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="8" x2="12" y2="12"></line>
+                                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                            </svg>
+                        </div>
+                        <h3 class="feature-title">Learner-Focused by Design</h3>
+                        <p class="feature-desc">Covers programming concepts, productivity strategies, career guidance, and motivation — structured to deliver clear, actionable mentoring without the generic AI noise.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Questions History -->
+        <section class="history-section">
+            <div class="container">
+                <div class="history-wrapper">
+                    <div class="history-header">
+                        <h3 class="history-title">Recent Questions</h3>
+                        <button class="clear-history-btn" id="clear-history">Clear History</button>
+                    </div>
+                    <p class="history-empty" id="history-empty-msg">No recent queries. Ask a question above to start your history log.</p>
+                    <div class="history-list" id="recent-questions-list">
+                        <!-- Populated dynamically via localStorage -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About VoxMentor + Developer Section -->
+        <section class="about-section" id="about">
+            <div class="container">
+
+                <!-- About the App Card -->
+                <div class="about-card" style="margin-bottom: 32px;">
+                    <div class="about-details" style="max-width: 100%;">
+                        <div class="badge">About VoxMentor</div>
+                        <h2 class="about-name" style="font-size: 1.8rem;">What is VoxMentor?</h2>
+                        <p class="about-bio">
+                            VoxMentor is built as a personal interest project to make mentoring and explanations more accessible through AI and voice input. It is designed for <strong>any learner</strong> — students brushing up on concepts, self-learners exploring new topics, or professionals who want quick, structured explanations without wading through long documentation.
+                        </p>
+                        <p class="about-bio">
+                            The app combines a <strong>voice-first interface</strong> (Web Speech API), an <strong>intelligent response engine</strong>, and a clean productivity-focused UI so you can ask naturally and learn faster — by voice or by typing.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- About the Developer Card -->
+                <div class="about-card">
+                    <div class="about-grid">
+                        <!-- Left: Info -->
+                        <div class="about-details">
+                            <div class="badge">Developer Profile</div>
+                            <h2 class="about-name">Muddam Kavya Sree</h2>
+                            <p class="about-role">Web Developer &amp; AI Enthusiast · India</p>
+
+                            <p class="about-bio">
+                                Hi, I'm Kavya Sree — a developer with a passion for web technologies, AI integration, and building tools that help people learn more effectively. I love creating interfaces that feel intuitive and accessible, and VoxMentor is a reflection of that — combining voice input, real-time AI responses, and a clean modern design.
+                            </p>
+
+                            <div class="skills-showcase">
+                                <span class="skill-tag">Python (Flask)</span>
+                                <span class="skill-tag">HTML5 &amp; CSS3</span>
+                                <span class="skill-tag">JavaScript (ES6)</span>
+                                <span class="skill-tag">Web Speech API</span>
+                                <span class="skill-tag">Gemini API Integration</span>
+                                <span class="skill-tag">UI/UX Design</span>
+                                <span class="skill-tag">Accessibility</span>
+                            </div>
+
+                            <div class="about-links">
+                                <a href="https://github.com/muddamkavyasreetpt-gif" target="_blank" rel="noopener noreferrer" class="social-btn github-btn">
+                                    <svg viewBox="0 0 24 24" fill="currentColor">
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.167 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.646.64.699 1.026 1.592 1.026 2.683 0 3.842-2.337 4.687-4.565 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.579.688.481C19.137 20.164 22 16.418 22 12c0-5.523-4.477-10-10-10z"/>
+                                    </svg>
+                                    <span>GitHub</span>
+                                </a>
+                                <a href="https://www.linkedin.com/in/kavya-sree-muddam-992227359" target="_blank" rel="noopener noreferrer" class="social-btn linkedin-btn">
+                                    <svg viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                                    </svg>
+                                    <span>LinkedIn</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Right: Visual -->
+                        <div class="about-illustration">
+                            <div class="profile-placeholder">
+                                <div class="avatar-ring ring-1"></div>
+                                <div class="avatar-ring ring-2"></div>
+                                <div class="avatar-inner">
+                                    <span class="avatar-initials">KS</span>
+                                </div>
+                            </div>
+                            <div class="dev-focus-badge">
+                                <span class="focus-title">Primary Focus</span>
+                                <span class="focus-val">Web &amp; AI Development</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer-section">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand-column">
+                    <div class="footer-logo">
+                        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="3" y="10" width="3" height="4" rx="1.5" fill="currentColor"/>
+                            <rect x="8" y="7" width="3" height="10" rx="1.5" fill="currentColor"/>
+                            <rect x="13" y="4" width="3" height="16" rx="1.5" fill="currentColor"/>
+                            <rect x="18" y="9" width="3" height="6" rx="1.5" fill="currentColor"/>
+                        </svg>
+                        <span>Vox<span class="logo-accent">Mentor</span></span>
+                    </div>
+                    <p class="footer-tagline">Accessible AI mentoring for learners, self-starters, and curious minds — powered by voice and modern web tech.</p>
+                </div>
+                
+                <div class="footer-links-column">
+                    <h4 class="footer-header">Quick Navigation</h4>
+                    <ul class="footer-links-list">
+                        <li><a href="#home">Home Dashboard</a></li>
+                        <li><a href="#features">Why Choose VoxMentor</a></li>
+                        <li><a href="#about">About Developer</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact-column">
+                    <h4 class="footer-header">Contact & Socials</h4>
+                    <p class="contact-text">Open to collaboration, feedback, and opportunities in web and AI development.</p>
+                    <p class="contact-email">🔗 <a href="https://www.linkedin.com/in/kavya-sree-muddam-992227359" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a></p>
+                </div>
+            </div>
+            
+            <div class="footer-divider"></div>
+            
+            <div class="footer-bottom">
+                <p class="copyright-text">&copy; 2026 VoxMentor. Designed &amp; built with ❤️ by <a href="https://www.linkedin.com/in/kavya-sree-muddam-992227359" target="_blank" rel="noopener noreferrer" style="color:var(--accent-primary);text-decoration:none;">Muddam Kavya Sree</a>.</p>
+                <div class="footer-bottom-badges">
+                    <span class="tech-pill">Vanilla CSS</span>
+                    <span class="tech-pill">Flask Backend</span>
+                    <span class="tech-pill">Web Speech API</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Nav Overlay Menu -->
+    <div class="mobile-nav-overlay" id="mobile-menu-overlay" aria-hidden="true">
+        <div class="mobile-nav-container">
+            <button class="mobile-close-btn" id="mobile-menu-close" aria-label="Close Menu">&times;</button>
+            <div class="mobile-logo">
+                <span class="logo-text">Vox<span class="logo-accent">Mentor</span></span>
+            </div>
+            <div class="mobile-links">
+                <a href="#home" class="mobile-link">Home</a>
+                <a href="#features" class="mobile-link">Why VoxMentor?</a>
+                <a href="#about" class="mobile-link">About Developer</a>
+                <a href="https://github.com/muddamkavyasreetpt-gif" target="_blank" rel="noopener noreferrer" class="mobile-link">GitHub Profile</a>
+            </div>
+            <p class="mobile-credits">Muddam Kavya Sree Portfolio</p>
+        </div>
+    </div>
+
+    <!-- Custom Script -->
+    <script src="script.js"></script>
+</body>
+</html>
